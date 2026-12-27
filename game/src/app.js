@@ -178,6 +178,13 @@ $('importLog').onclick = () => {
   } catch (err) { $('importStatus').textContent = `Import failed: ${err.message}`; }
 };
 
+// Keyboard shortcuts: Space steps the replay, R starts a fresh duel with a new seed.
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (e.code === 'Space') { e.preventDefault(); cursor = Math.min(60, cursor + 1); renderArena(); }
+  if (e.key === 'r' || e.key === 'R') { $('seed').value = Math.floor(Math.random() * 1e9); newDuel(); }
+});
+
 newDuel(); loadReplay(); runLeague(); runCompare();
 const shot = new URLSearchParams(location.search).get('shot');
 if (shot === 'replay') showScreen('replay');
